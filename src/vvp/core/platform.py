@@ -3,7 +3,7 @@ from vvp.core.version import VERSION, CODENAME
 
 from vvp.core.container import Container
 from vvp.core.registry import Registry
-
+from vvp.config.projects import ProjectRegistry
 
 
 class VertexVoicePlatform:
@@ -16,6 +16,7 @@ class VertexVoicePlatform:
         self.container = Container()
 
         self.registry = Registry()
+        self.projects = ProjectRegistry()
 
 
 
