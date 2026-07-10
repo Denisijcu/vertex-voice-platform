@@ -2,6 +2,8 @@ from vvp.core.platform import VertexVoicePlatform
 from vvp.utils.banner import show_banner
 from vvp.core.event import Event
 
+from vvp.plugins.examples.vertex_crm import VertexCRMPlugin
+
 
 def main():
 
@@ -10,6 +12,15 @@ def main():
     platform = VertexVoicePlatform()
 
     platform.start()
+
+    platform.plugins.install(
+    VertexCRMPlugin()
+)
+
+
+    print(
+        platform.plugins.available()
+    )
 
     def test_event(event):
 
