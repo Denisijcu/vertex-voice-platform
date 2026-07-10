@@ -7,10 +7,13 @@ from vvp.plugins.examples.vertex_crm import VertexCRMPlugin
 from vvp.providers.voice.xai import XAIRealtimeProvider
 
 from vvp.config.projects import ProjectConfig
+from vvp.runtime.agent import VoiceAgent
+
+import asyncio
 
 
 
-def main():
+async def main():
 
     show_banner()
 
@@ -18,6 +21,7 @@ def main():
     # Crear plataforma
 
     platform = VertexVoicePlatform()
+
 
 
     # Registrar proyecto
@@ -47,6 +51,7 @@ def main():
     )
 
 
+
     # Registrar plugin
 
     platform.plugins.install(
@@ -56,7 +61,8 @@ def main():
     )
 
 
-    # Registrar providers
+
+    # Registrar provider
 
     provider = XAIRealtimeProvider()
 
@@ -66,6 +72,7 @@ def main():
         provider
 
     )
+
 
 
     # Iniciar plataforma
@@ -88,7 +95,8 @@ def main():
     )
 
 
-    # Test Event Bus
+
+    # Event test
 
     def test_event(event):
 
@@ -132,7 +140,7 @@ def main():
 
 
 
-    # Arrancar proyecto
+    # Iniciar proyecto
 
     platform.project_manager.start(
 
@@ -141,7 +149,57 @@ def main():
     )
 
 
+
+    # Obtener proyecto
+
+    project = platform.projects.get(
+
+        "vertex-crm"
+
+    )
+
+
+
+    # Obtener provider
+
+    voice_provider = platform.providers.get(
+
+        "xai-realtime"
+
+    )
+
+
+
+    # Crear agente
+
+    agent = VoiceAgent(
+
+        project,
+
+        voice_provider
+
+    )
+
+
+
+    # Iniciar agente
+
+    await agent.start()
+
+
+
+    # Prueba de voz
+
+    await agent.say(
+
+        "Welcome to Vertex CRM"
+
+    )
+
+
+
     print()
+
 
 
     print(
@@ -151,7 +209,12 @@ def main():
     )
 
 
-    # Apagar
+
+    # Shutdown
+
+    await agent.stop()
+
+
 
     platform.project_manager.stop(
 
@@ -160,11 +223,13 @@ def main():
     )
 
 
+
     platform.stop()
+
 
 
 
 
 if __name__ == "__main__":
 
-    main()
+    asyncio.run(main())

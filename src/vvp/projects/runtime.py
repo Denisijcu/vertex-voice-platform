@@ -1,19 +1,17 @@
-
-from vvp.projects.context import ProjectContext
+from vvp.runtime.agent import VoiceAgent
 
 
 
 class ProjectRuntime:
 
 
-    def __init__(
-        self,
-        context: ProjectContext
-    ):
+    def __init__(self, context):
 
         self.context = context
 
         self.running = False
+
+        self.agent = None
 
 
 
@@ -24,8 +22,13 @@ class ProjectRuntime:
             f"{self.context.config.name}"
         )
 
-
         self.running = True
+
+
+
+    def attach_agent(self, agent):
+
+        self.agent = agent
 
 
 
@@ -35,6 +38,5 @@ class ProjectRuntime:
             f"Stopping project: "
             f"{self.context.config.name}"
         )
-
 
         self.running = False
