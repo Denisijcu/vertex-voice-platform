@@ -1,75 +1,168 @@
 from vvp.core.platform import VertexVoicePlatform
 from vvp.utils.banner import show_banner
+
 from vvp.core.event import Event
 
 from vvp.plugins.examples.vertex_crm import VertexCRMPlugin
 from vvp.providers.voice.xai import XAIRealtimeProvider
 
+from vvp.config.projects import ProjectConfig
+
+
+
 def main():
 
     show_banner()
 
-    provider = XAIRealtimeProvider()
 
+    # Crear plataforma
 
     platform = VertexVoicePlatform()
 
-    platform.start()
+
+    # Registrar proyecto
+
+    platform.projects.register(
+
+        ProjectConfig(
+
+            project_id="vertex-crm",
+
+            name="Vertex CRM",
+
+            description="AI Voice CRM",
+
+            prompt="You are a CRM assistant",
+
+            capabilities=[
+
+                "voice",
+
+                "crm"
+
+            ]
+
+        )
+
+    )
+
+
+    # Registrar plugin
 
     platform.plugins.install(
-    VertexCRMPlugin()
-)
+
+        VertexCRMPlugin()
+
+    )
+
+
+    # Registrar providers
+
+    provider = XAIRealtimeProvider()
+
+
+    platform.providers.register(
+
+        provider
+
+    )
+
+
+    # Iniciar plataforma
+
+    platform.start()
+
+
+
+    print()
+
+    print(
+        "Plugins:",
+        platform.plugins.available()
+    )
 
 
     print(
-        platform.plugins.available()
+        "Providers:",
+        platform.providers.list()
     )
+
+
+    # Test Event Bus
 
     def test_event(event):
 
         print(
+
             "EVENT RECEIVED:",
+
             event.name,
+
             event.data
+
         )
 
 
 
     platform.events.subscribe(
-            "voice.started",
-            test_event
-        )
-    
-    platform.providers.register(
-    provider
-)
 
+        "voice.started",
 
-    print(
-        platform.providers.list()
+        test_event
+
     )
 
 
 
     platform.events.publish(
 
-            Event(
+        Event(
 
-                name="voice.started",
+            name="voice.started",
 
-                data={
-                    "project":"vertex-crm"
-                }
+            data={
 
-            )
+                "project": "vertex-crm"
+
+            }
 
         )
 
-    print(
-        platform.info()
     )
 
+
+
+    # Arrancar proyecto
+
+    platform.project_manager.start(
+
+        "vertex-crm"
+
+    )
+
+
+    print()
+
+
+    print(
+
+        platform.info()
+
+    )
+
+
+    # Apagar
+
+    platform.project_manager.stop(
+
+        "vertex-crm"
+
+    )
+
+
     platform.stop()
+
+
 
 
 if __name__ == "__main__":

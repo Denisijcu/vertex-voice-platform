@@ -7,6 +7,7 @@ from vvp.config.projects import ProjectRegistry
 from vvp.core.event_bus import EventBus
 from vvp.plugins.manager import PluginManager
 from vvp.providers.manager import ProviderManager
+from vvp.projects.manager import ProjectManager
 
 
 class VertexVoicePlatform:
@@ -23,11 +24,23 @@ class VertexVoicePlatform:
         self.events = EventBus()
         self.plugins = PluginManager()
         self.providers = ProviderManager()
+        self.project_manager = None
 
     def start(self):
 
         print(
             "Starting Vertex Voice Platform..."
+        )
+
+
+        self.project_manager = ProjectManager(
+
+            self.projects,
+
+            self.plugins,
+
+            self.providers
+
         )
 
 
