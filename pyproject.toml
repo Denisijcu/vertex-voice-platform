@@ -1,0 +1,33 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+    "wheel"
+]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "vertex-voice-platform"
+version = "0.1.0"
+description = "Vertex Voice Platform - AI Voice Infrastructure"
+requires-python = ">=3.12"
+
+authors = [
+    {name = "Vertex Coders"}
+]
+
+dependencies = []
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+
+[tool.setuptools.packages.find]
+where = [
+    "src"
+]
+
+
+[project.scripts]
+vvp = "vvp.main:main"

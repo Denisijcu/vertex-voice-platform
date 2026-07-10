@@ -1,0 +1,17 @@
+LICENSE
+README.md
+pyproject.toml
+src/vertex_voice_platform.egg-info/PKG-INFO
+src/vertex_voice_platform.egg-info/SOURCES.txt
+src/vertex_voice_platform.egg-info/dependency_links.txt
+src/vertex_voice_platform.egg-info/entry_points.txt
+src/vertex_voice_platform.egg-info/top_level.txt
+src/vvp/__init__.py
+src/vvp/config/__init__.py
+src/vvp/config/settings.py
+src/vvp/core/__init__.py
+src/vvp/core/lifecycle.py
+src/vvp/core/platform.py
+src/vvp/core/version.py
+src/vvp/utils/__init__.py
+src/vvp/utils/banner.py

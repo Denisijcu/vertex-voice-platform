@@ -1,0 +1,2 @@
+[console_scripts]
+vvp = vvp.main:main
