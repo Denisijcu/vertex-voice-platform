@@ -13,6 +13,16 @@ def main():
 
     platform.start()
 
+    platform.container.register(
+    "test",
+    "Hello VVP"
+)
+
+
+    print(
+        platform.container.resolve("test")
+    )
+
 
     print(
         platform.info()

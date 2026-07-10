@@ -1,6 +1,10 @@
 from vvp.core.lifecycle import LifecycleState
 from vvp.core.version import VERSION, CODENAME
 
+from vvp.core.container import Container
+from vvp.core.registry import Registry
+
+
 
 class VertexVoicePlatform:
 
@@ -9,11 +13,18 @@ class VertexVoicePlatform:
 
         self.state = LifecycleState.CREATED
 
+        self.container = Container()
+
+        self.registry = Registry()
+
 
 
     def start(self):
 
-        print("Starting Vertex Voice Platform...")
+        print(
+            "Starting Vertex Voice Platform..."
+        )
+
 
         self.state = LifecycleState.RUNNING
 
@@ -21,7 +32,10 @@ class VertexVoicePlatform:
 
     def stop(self):
 
-        print("Stopping Vertex Voice Platform...")
+        print(
+            "Stopping Vertex Voice Platform..."
+        )
+
 
         self.state = LifecycleState.STOPPED
 
@@ -31,12 +45,16 @@ class VertexVoicePlatform:
 
         return {
 
-            "name": "Vertex Voice Platform",
+            "name":
+            "Vertex Voice Platform",
 
-            "version": VERSION,
+            "version":
+            VERSION,
 
-            "codename": CODENAME,
+            "codename":
+            CODENAME,
 
-            "state": self.state.value
+            "state":
+            self.state.value
 
         }
