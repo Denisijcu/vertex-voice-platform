@@ -1,8 +1,0 @@
-Metadata-Version: 2.4
-Name: vertex-voice-platform
-Version: 0.1.0
-Summary: Vertex Voice Platform - AI Voice Infrastructure
-Author: Vertex Coders
-Requires-Python: >=3.12
-License-File: LICENSE
-Dynamic: license-file
