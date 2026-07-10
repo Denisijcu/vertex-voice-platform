@@ -4,6 +4,7 @@ from vvp.core.version import VERSION, CODENAME
 from vvp.core.container import Container
 from vvp.core.registry import Registry
 from vvp.config.projects import ProjectRegistry
+from vvp.core.event_bus import EventBus
 
 
 class VertexVoicePlatform:
@@ -17,8 +18,7 @@ class VertexVoicePlatform:
 
         self.registry = Registry()
         self.projects = ProjectRegistry()
-
-
+        self.events = EventBus()
 
     def start(self):
 

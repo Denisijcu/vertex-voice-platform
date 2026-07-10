@@ -1,5 +1,6 @@
 from vvp.core.platform import VertexVoicePlatform
 from vvp.utils.banner import show_banner
+from vvp.core.event import Event
 
 
 def main():
@@ -9,6 +10,37 @@ def main():
     platform = VertexVoicePlatform()
 
     platform.start()
+
+    def test_event(event):
+
+        print(
+            "EVENT RECEIVED:",
+            event.name,
+            event.data
+        )
+
+
+
+    platform.events.subscribe(
+            "voice.started",
+            test_event
+        )
+
+
+
+    platform.events.publish(
+
+            Event(
+
+                name="voice.started",
+
+                data={
+                    "project":"vertex-crm"
+                }
+
+            )
+
+        )
 
     print(
         platform.info()
