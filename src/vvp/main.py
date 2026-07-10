@@ -3,11 +3,14 @@ from vvp.utils.banner import show_banner
 from vvp.core.event import Event
 
 from vvp.plugins.examples.vertex_crm import VertexCRMPlugin
-
+from vvp.providers.voice.xai import XAIRealtimeProvider
 
 def main():
 
     show_banner()
+
+    provider = XAIRealtimeProvider()
+
 
     platform = VertexVoicePlatform()
 
@@ -36,6 +39,15 @@ def main():
             "voice.started",
             test_event
         )
+    
+    platform.providers.register(
+    provider
+)
+
+
+    print(
+        platform.providers.list()
+    )
 
 
 
