@@ -7,27 +7,13 @@ def main():
 
     show_banner()
 
-
     platform = VertexVoicePlatform()
 
-
     platform.start()
-
-    platform.container.register(
-    "test",
-    "Hello VVP"
-)
-
-
-    print(
-        platform.container.resolve("test")
-    )
-
 
     print(
         platform.info()
     )
-
 
     platform.stop()
 
